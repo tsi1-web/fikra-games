@@ -204,6 +204,33 @@
     tile.classList.remove('playing');
     show(tile.querySelector('.tile-shot'), 0);
   }
+  /* ---------- عدّاد اللعبة: كم مرة فُتحت وكم مرة لُعبت ---------- */
+  var EYE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var PLAY = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+  function num(n) { n = Number(n) || 0; return n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n); }
+  function countEl(cls, icon, n, label) {
+    var s = el('span', cls);
+    s.innerHTML = icon;
+    s.appendChild(el('b', null, num(n)));
+    if (label) s.appendChild(document.createTextNode(' ' + label));
+    return s;
+  }
+  // على البطاقة: شارة صغيرة بعدد مرات الفتح
+  function tileCount(g) {
+    if (!(g.views > 0)) return null;
+    var s = countEl('tile-count', EYE, g.views);
+    s.title = 'فُتحت ' + g.views + ' مرة';
+    return s;
+  }
+  // في صفحة اللعبة: فُتحت + لُعبت
+  function renderGameCounts(g) {
+    var box = $('gCounts');
+    box.innerHTML = '';
+    if (g.views > 0) box.appendChild(countEl('g-count', EYE, g.views, 'مشاهدة'));
+    if (g.plays > 0) box.appendChild(countEl('g-count', PLAY, g.plays, 'مرة لعب'));
+    box.hidden = !box.childNodes.length;
+  }
+
   function tile(g, i, small) {
     var a = el('a', 'tile');
     a.href = '#/game/' + encodeURIComponent(g.id);
@@ -215,6 +242,8 @@
     chip.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
     chip.appendChild(document.createTextNode('شاهد الشرح'));
     shot.appendChild(chip);
+    var cnt = tileCount(g);
+    if (cnt) shot.appendChild(cnt);
     var cap = el('div', 'tile-cap');
     cap.appendChild(el('span', 'tile-bar'));
     cap.appendChild(el('h3', null, g.title));
@@ -313,6 +342,7 @@
     $('gTitle').textContent = g.title;
     $('gDesc').textContent = g.desc || '';
     $('gDesc').hidden = !g.desc;
+    renderGameCounts(g);
     // زر اللعب يظهر فقط إذا كان للعبة رابط https صحيح
     var okUrl = /^https:\/\/[^\s<>"'`]+$/i.test(g.url || '');
     $('gPlay').hidden = !okUrl;

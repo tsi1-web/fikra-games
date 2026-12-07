@@ -134,6 +134,13 @@ button{font-family:inherit;cursor:pointer}
   opacity:0;transform:translateY(-6px);transition:opacity .25s, transform .25s}
 .tile:hover .tile-shot,.tile:focus-visible .tile-shot{transform:translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.04), 0 26px 40px -20px rgba(0,56,101,.55)}
 .tile:hover .tile-chip,.tile:focus-visible .tile-chip,.tile.playing .tile-chip{opacity:1;transform:none}
+/* عدد مرات فتح اللعبة على البطاقة */
+.tile-count{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:rgba(6,26,51,.62);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.tile-count b{font-weight:700}
+.g-counts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.g-count{display:inline-flex;align-items:center;gap:6px;background:var(--mist);color:var(--blue);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.g-count b{font-weight:700}
+.g-count svg{flex-shrink:0}
 .tile-desc{color:var(--muted);font-size:15px;margin-top:12px;padding-inline:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 
