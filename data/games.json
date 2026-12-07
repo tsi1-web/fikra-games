@@ -1,0 +1,146 @@
+[
+    {
+        "id":  "hurricane",
+        "title":  "تحدي الإعصار",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "1aysF4n4tnrC1vFxqy5YAr3Lffip5YdeP",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/1981ff2a-b6b7-4005-97a0-a9c7475b8bdd",
+        "visible":  true,
+        "frames":  [
+                       "1S8K--K5FtsTE8qo9YZSEDsY120_h4F1n",
+                       "1S4CfLV8K0-rBgjn_1USxf7nUUN2qpHqn",
+                       "1gbCzuVJKiC6Uimq19UQB54qcpvunicGL",
+                       "14bRW3JYV-wBXFisRj1IUR9VBkS85FoDM",
+                       "1PMadRoZPDIBeYy6NnZPgOata4hrK3DjR"
+                   ]
+    },
+    {
+        "id":  "boats",
+        "title":  "تحدي القوارب",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "110LyxDs2OwJWCjL71rwLMdRpz6n73mrC",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/701890e0-ca37-4e5f-8b27-8b47767c33ac",
+        "visible":  true,
+        "frames":  [
+                       "1G-A9wcoAC4gE_2Cw8UjDI9c-bVTg7FfQ",
+                       "1kYSrQ4xXCEN6aPKtdw3scqntFtBo9d-F",
+                       "18q7O9kkIdRibJGSfsI2jYpBmEEoN9Ibo"
+                   ]
+    },
+    {
+        "id":  "balance",
+        "title":  "تحدي الميزان",
+        "desc":  "وزّع طلابك على مجموعات، وأضف أسئلة درسك، وابدأ تحدي الميزان.",
+        "video":  "1YCHVTuFJqKwKJv_eNLQLQ-T2S4holilU",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/29230347-b6fe-4ae7-9475-e7f59feda374",
+        "visible":  true,
+        "frames":  [
+                       "1IMBIfYU8XM-um6n4y2d4GZ7o06rw0kfK",
+                       "1h7Uz3Mcvk_HRW4hMSAsMfDAplSu9xwf_",
+                       "1tA4bqgdjfMkKjVxRSc9VzVVHwWSIVHbE"
+                   ]
+    },
+    {
+        "id":  "tower",
+        "title":  "تحدي بناء برج المملكة",
+        "desc":  "كل إجابة صحيحة ترفع برج المملكة طابقًا جديدًا حتى يصل إلى القمة.",
+        "video":  "1JeFjgG5d5Jj1R-Wxmqmn-NYscIZ0Ht3m",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/8c184549-6d21-4d5b-b2b4-ca1ab3dbb4b9",
+        "visible":  true,
+        "frames":  [
+                       "1OwPLlssFnKbULy1vt8f3IeOuaUptYzEQ",
+                       "1Q3LUWL1bUEBVB947O7NZTXsQrLZdWEoU",
+                       "1kM4aIKZOxxb5zVryNpTLeTz4vRVGIOa6",
+                       "12W2JJ7gVN8q9eUcy-TEhRLkqYoXsXYZ8"
+                   ]
+    },
+    {
+        "id":  "basketball",
+        "title":  "تحدي كرة السلة",
+        "desc":  "أجب عن الأسئلة لتتقدم بالكرة نحو السلة، مع لوحة تحكم كاملة للمعلم.",
+        "video":  "1rLPKk7GRpcr-sPAgMRqHtYG_ZBbRjQFg",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/8a1c402c-50ab-46bc-819f-db937b42c778",
+        "visible":  true,
+        "frames":  [
+                       "15OsOZ7ub_m60QlQOZQiQ9_aHl4x2nb3I",
+                       "1YhXGbatQvWHgU0V3Z7mw2eJU9o-TfRU1",
+                       "1jCAOMBkxqgYfeLFaZAmvjC2cy4VhK-xa"
+                   ]
+    },
+    {
+        "id":  "cups",
+        "title":  "تحدي هرم الأكواب",
+        "desc":  "أجب عن الأسئلة لتجمع الأكواب، وابنِ مع فريقك أعلى هرم في الصف.",
+        "video":  "19tdbw9XT_Qs-hxu9af5HjlIcFCBBWsxl",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/b9fe5582-8e4a-4e94-ae2c-c222696f9b5b",
+        "visible":  true,
+        "frames":  [
+                       "1E27zEB9ybLvFzUhmGcOlA4gwcFofG8Yi",
+                       "1yp_GQJUoXpt_WgSTLW1cq5JKow7FsSDW",
+                       "1LavPY7c65rO_GzLN4HIvKY6vLPMS9-VK"
+                   ]
+    },
+    {
+        "id":  "fishing",
+        "title":  "رحلة صيد الأسماك",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "1GkKJnjR8oy1CBskqqNLECmReJwqhD6GI",
+        "url":  "https://class-games1.pages.dev/",
+        "visible":  true,
+        "frames":  [
+                       "1Xp7TCLY2mscI45o7nDrPwkblOalTnAdh",
+                       "1xUrdT2N4q4Gl2GLNLJSbTix5rBUKXrTm"
+                   ]
+    },
+    {
+        "id":  "chef",
+        "title":  "طاهي المعرفة",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "1l6FX1TVbP_iE0UFi-U6cUZg3xv9B5vXV",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/2a659f96-2e86-4941-bd5c-9fec0a871287",
+        "visible":  true,
+        "frames":  [
+                       "1YjFZ48jkS7mEjTGdoLp-1p-PKDiWB78d",
+                       "1FL0Nz1MmC_wn-J4UDQjwRyZaB9FjVFkY",
+                       "1yVAcjq51P6sYQdHjEaE3BkMXbJI41DPf"
+                   ]
+    },
+    {
+        "id":  "train",
+        "title":  "قطار الأسئلة",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "1oo1i_4LOfdNBH54HXqUDl7igVtau6BX_",
+        "url":  "https://class-games.pages.dev/",
+        "visible":  true,
+        "frames":  [
+                       "1IdW2c3xYC2l-2Y5WrxwHQ903nKdz-8Oz",
+                       "1krKXLS7KgjT4X-h7yipI7e42z_qr7DmA",
+                       "1L32liqsq8Q7cqNKUgmsQxi4AWm6rBNCK",
+                       "1l4tjST4TWHAId1wcj3pe5sAAT1_fKZBK"
+                   ]
+    },
+    {
+        "id":  "letters",
+        "title":  "نوافذ الحروف",
+        "desc":  "تحدٍّ صفي تتنافس فيه المجموعات بالإجابة عن أسئلة الدرس.",
+        "video":  "1KmXSwDKrLOablwj46p2vWEiu-vLdTWgF",
+        "url":  "https://huroofi.pages.dev/",
+        "visible":  true,
+        "frames":  [
+                       "1Zej13aKCdK8fu_g1jndQn3lKpu6Gp-qa",
+                       "13sPpVNs8UE0O8sz8u4-8z9jEO3-VEObB",
+                       "1NPUHMgyhBwLFLGGPDq-gzBLBfdnasPyA"
+                   ]
+    },
+    {
+        "id":  "gmx5mxusv",
+        "title":  "طاهي المعرفة",
+        "desc":  "",
+        "video":  "1l6FX1TVbP_iE0UFi-U6cUZg3xv9B5vXV",
+        "url":  "https://edu-hub-mu-ten.vercel.app/games/play/0e14764c-1f26-411a-ba9e-7863856281de",
+        "visible":  true,
+        "frames":  [
+
+                   ]
+    }
+]

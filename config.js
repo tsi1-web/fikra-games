@@ -1,0 +1,12 @@
+// إعدادات الموقع
+window.FIKRA = {
+  // رابط بيانات الألعاب من Apps Script (لوحة التحكم). يُكتب بعد إضافة خاصية api في Code.gs
+  API_URL: 'https://script.google.com/macros/s/AKfycbzfg71j0vAuze7H1uPJraRiJZdNaoMVhLN67T02JihOWUSYHM5xtWlkd7Gwgi1hN9ZUdA/exec?api=games',
+  // نسخة احتياطية من البيانات تُستخدم إذا تعذّر الوصول إلى Apps Script
+  FALLBACK_URL: 'data/games.json',
+  // صور المشاهد المحفوظة داخل الموقع (assets/frames/المعرّف_رقم.jpg) — أسرع وأضمن من Drive
+  // اللعبة غير الموجودة هنا تُعرض صورها من Google Drive تلقائيًا
+  LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3 },
+  // بوسترات «كيف ألعب؟» المحفوظة داخل الموقع. اللعبة غير الموجودة هنا تأخذ البوستر من لوحة التحكم (إن وُجد)
+  LOCAL_POSTERS: { hurricane: 'assets/posters/hurricane.webp' }
+};
