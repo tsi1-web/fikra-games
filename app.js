@@ -272,7 +272,7 @@
 
   /* ---------- صفحة اللعبة ---------- */
   var media = $('media'), pauseBtn = $('pauseBtn');
-  var current = null, slideT = null;
+  var current = null, slideT = null, freshDone = false, pendingGame = false;
 
   function slideNext() {
     var fr = media.querySelectorAll('img');
@@ -336,7 +336,11 @@
 
   function openGame(id) {
     var g = GAMES.find(function (x) { return x.id === id; });
-    if (!g) { history.replaceState(null, '', '/'); showHome(); return; }
+    if (!g) {
+      // لعبة جديدة قد لا تكون في النسخة المحفوظة بعد: ننتظر البيانات الجديدة قبل الرجوع للرئيسية
+      if (!freshDone) { pendingGame = true; return; }
+      history.replaceState(null, '', '/'); showHome(); return;
+    }
     current = g;
     document.title = g.title + ' | فكرة تصنع فرقًا';
     $('gTitle').textContent = g.title;
@@ -482,12 +486,17 @@
     $('state').hidden = !!GAMES.length;
     if (!GAMES.length) $('state').textContent = 'لا توجد ألعاب منشورة حاليًا.';
     renderGrid();
-    // أول مرة نفتح الصفحة المطلوبة، وبعدها نحدّث صفحة اللعبة فقط إذا كانت مفتوحة
-    if (first || current) route();
+    // أول مرة نفتح الصفحة المطلوبة، وبعدها نحدّث صفحة اللعبة إذا كانت مفتوحة أو تنتظر البيانات الجديدة
+    if (first || current || pendingGame) { pendingGame = false; route(); }
+  }
+  function settle() {
+    freshDone = true;
+    if (pendingGame) { pendingGame = false; route(); }
   }
   var fast = cached().then(apply).catch(function () {});
-  fresh().then(function (d) { return fast.then(function () { apply(d); }); }).catch(function () {
+  fresh().then(function (d) { return fast.then(function () { freshDone = true; apply(d); settle(); }); }).catch(function () {
     fast.then(function () {
+      settle();
       if (shown) return;
       $('state').hidden = false;
       $('state').textContent = 'تعذّر تحميل الألعاب. تحقق من الاتصال ثم حدّث الصفحة.';
