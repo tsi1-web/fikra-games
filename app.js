@@ -233,7 +233,7 @@
 
   function tile(g, i, small) {
     var a = el('a', 'tile');
-    a.href = '#/game/' + encodeURIComponent(g.id);
+    a.href = '/game/' + encodeURIComponent(g.id);
     a.style.setProperty('--tone', TONES[i % TONES.length]);
     var shot = el('div', 'tile-shot');
     addFrames(shot, framesOf(g), 960, null, localOf(g));
@@ -336,7 +336,7 @@
 
   function openGame(id) {
     var g = GAMES.find(function (x) { return x.id === id; });
-    if (!g) { location.hash = '#/'; return; }
+    if (!g) { history.replaceState(null, '', '/'); showHome(); return; }
     current = g;
     document.title = g.title + ' | فكرة تصنع فرقًا';
     $('gTitle').textContent = g.title;
@@ -373,8 +373,13 @@
     $('home').hidden = false;
   }
 
+  // روابط نظيفة: / للرئيسية و /game/<id> للعبة
+  // الروابط القديمة (#/game/<id> و #/) تتحول تلقائيًا للشكل الجديد
   function route() {
-    var m = location.hash.match(/^#\/game\/(.+)$/);
+    var old = location.hash.match(/^#\/game\/(.+)$/);
+    if (old) history.replaceState(null, '', '/game/' + old[1]);
+    else if (location.hash === '#/' || location.hash === '#') history.replaceState(null, '', '/');
+    var m = location.pathname.match(/^\/game\/([^\/]+)\/?$/);
     if (m) openGame(decodeURIComponent(m[1]));
     else {
       var wasGame = !$('game').hidden;
@@ -435,7 +440,7 @@
   $('bigPlay').addEventListener('click', playVideo);
   $('soundBtn').addEventListener('click', playVideo);
 
-  function gameUrl() { return location.origin + location.pathname + '#/game/' + encodeURIComponent(current.id); }
+  function gameUrl() { return location.origin + '/game/' + encodeURIComponent(current.id); }
   $('shareBtn').addEventListener('click', function () {
     if (!current) return;
     var url = gameUrl(), text = 'لعبة «' + current.title + '» من منصة فكرة تصنع فرقًا';
@@ -450,6 +455,18 @@
     copyText('<iframe src="' + gameUrl() + '" width="100%" height="720" style="border:0" allowfullscreen></iframe>', 'تم نسخ كود التضمين');
   });
 
+  // التنقل داخل الموقع بدون إعادة تحميل الصفحة
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || a.origin !== location.origin) return;
+    if (a.pathname !== '/' && !/^\/game\/[^\/]+\/?$/.test(a.pathname)) return;
+    e.preventDefault();
+    var to = a.pathname + a.hash;
+    if (to !== location.pathname + location.hash) history.pushState(null, '', to);
+    route();
+  });
+  window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
 
   buildWall();

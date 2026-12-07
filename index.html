@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <!-- كل المسارات النسبية تبدأ من جذر الموقع، حتى في صفحات /game/… -->
+  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فكرة تصنع فرقًا | ألعاب تعليمية صفية</title>
   <meta name="description" content="ألعاب تعليمية صفية جاهزة من الشركة الوطنية للتربية والتعليم، مع فيديو شرح لكل لعبة.">
@@ -18,11 +20,11 @@
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="logo" href="#/" aria-label="الصفحة الرئيسية">
+    <a class="logo" href="/" aria-label="الصفحة الرئيسية">
       <img src="assets/logo.png" alt="الشركة الوطنية للتربية والتعليم" width="232" height="48">
     </a>
     <nav class="bar-nav" aria-label="التنقل">
-      <a href="#/" data-nav="home">الألعاب</a>
+      <a href="/" data-nav="home">الألعاب</a>
     </nav>
   </div>
 </header>
@@ -50,7 +52,7 @@
         <p class="lead">ألعاب صفية جاهزة تحوّل مراجعة الدرس إلى منافسة بين المجموعات. شاهد الشرح، ثم شغّل اللعبة على شاشة الفصل.</p>
 
         <div class="hero-actions">
-          <a class="btn btn-main" href="#games">اختر التحدي</a>
+          <a class="btn btn-main" href="/#games">اختر التحدي</a>
         </div>
       </div>
     </div>
@@ -72,7 +74,7 @@
 <!-- صفحة اللعبة -->
 <main id="game" hidden>
   <section class="wrap game">
-    <a class="back" href="#/">
+    <a class="back" href="/">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
       كل الألعاب
     </a>
