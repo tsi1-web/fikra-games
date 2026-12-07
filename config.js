@@ -6,13 +6,14 @@ window.FIKRA = {
   FALLBACK_URL: 'data/games.json',
   // صور المشاهد المحفوظة داخل الموقع (assets/frames/المعرّف_رقم.jpg) — أسرع وأضمن من Drive
   // اللعبة غير الموجودة هنا تُعرض صورها من Google Drive تلقائيًا
-  LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3 },
+  LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3, gmxd8fumn: 5 },
   // بوسترات «كيف ألعب؟» المحفوظة داخل الموقع. اللعبة غير الموجودة هنا تأخذ البوستر من لوحة التحكم (إن وُجد)
   LOCAL_POSTERS: {
     hurricane: 'assets/posters/hurricane.webp', boats: 'assets/posters/boats.webp',
     balance: 'assets/posters/balance.webp', tower: 'assets/posters/tower.webp',
     basketball: 'assets/posters/basketball.webp', cups: 'assets/posters/cups.webp',
     fishing: 'assets/posters/fishing.webp', chef: 'assets/posters/chef.webp',
-    train: 'assets/posters/train.webp', letters: 'assets/posters/letters.webp'
+    train: 'assets/posters/train.webp', letters: 'assets/posters/letters.webp',
+    gmxd8fumn: 'assets/posters/gmxd8fumn.webp' // المزاد المعرفي
   }
 };
