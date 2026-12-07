@@ -1,6 +1,13 @@
 {
   "cleanUrls": false,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://script.google.com/macros/s/AKfycbzfg71j0vAuze7H1uPJraRiJZdNaoMVhLN67T02JihOWUSYHM5xtWlkd7Gwgi1hN9ZUdA/exec?page=admin",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
