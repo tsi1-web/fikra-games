@@ -17,7 +17,8 @@
   function $(id) { return document.getElementById(id); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function fmt(ms) { return (ms / 1000).toFixed(2); }
+  // نفس تقريب الخادم بالضبط حتى يتطابق الوقت المعروض مع الصدارة
+  function fmt(ms) { return (Math.round(ms / 10) / 100).toFixed(2); }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
   var box = $('cg'), fab = $('playFab');
@@ -69,7 +70,9 @@
     $('cgSchool').value = p.school || '';
     paintBest();
     show('cgIntro');
-    if (!$('cgName').value) $('cgName').focus();
+    // على الجوال لا نفتح لوحة المفاتيح تلقائيًا
+    var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (!$('cgName').value && !touch) $('cgName').focus();
   }
   function close() {
     stopGame();
@@ -269,7 +272,7 @@
     if (!API) return;
     $('cgBoardMsg').textContent = board ? '' : 'جارٍ التحميل…';
     fetch(API + '?api=board', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { board = d; renderBoard(d); $('cgBoardMsg').textContent = ''; })
+      .then(function (d) { board = d; $('cgBoardMsg').textContent = ''; renderBoard(d); })
       .catch(function () { if (!board) $('cgBoardMsg').textContent = 'تعذّر تحميل الصدارة.'; });
   }
   function renderBoard(d) {
