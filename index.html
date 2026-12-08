@@ -197,8 +197,93 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- زر التحدي العائم + لعبة «فخ الألوان» -->
+<button class="play-fab" id="playFab" type="button" aria-haspopup="dialog">
+  <img class="pf-ico" src="assets/favicon.png" alt="" width="34" height="34">
+  <span class="pf-txt">تحدَّ زملاءك</span>
+</button>
+
+<div class="cg" id="cg" hidden role="dialog" aria-modal="true" aria-labelledby="cgTitle">
+  <div class="cg-box">
+    <div class="cg-top">
+      <button class="cg-ico" id="cgMute" type="button" aria-pressed="false" aria-label="كتم الصوت">
+        <svg class="snd" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+        <svg class="mut" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+      <button class="cg-ico" type="button" data-close aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <!-- البداية -->
+    <section id="cgIntro" class="cg-scr">
+      <h2 id="cgTitle" class="cg-title">فخ الألوان</h2>
+      <p class="cg-lead">اضغط <b>لون الكتابة</b>، لا تقرأ الكلمة!</p>
+      <div class="cg-demo" aria-hidden="true">
+        <span class="cg-demo-word" style="color:#3B82F6">أحمر</span>
+        <span class="cg-demo-arrow">←</span>
+        <span class="cg-demo-dot" style="background:#3B82F6"></span>
+      </div>
+      <p class="cg-rules">10 كلمات بأسرع وقت. كل ضغطة خطأ تضيف ثانية. الأقل وقتًا يتصدر.</p>
+      <p class="cg-mybest" id="cgMyBest" hidden>أفضل وقت لك: <b id="cgMyBestVal"></b> ث</p>
+      <form id="cgForm" class="cg-form" novalidate>
+        <label for="cgName">اسمك</label>
+        <input id="cgName" type="text" maxlength="40" autocomplete="name" required>
+        <label for="cgSchool">اسم المجمع</label>
+        <input id="cgSchool" type="text" maxlength="60" required>
+        <p class="cg-msg" id="cgFormMsg" role="alert"></p>
+        <button class="cg-go" type="submit">ابدأ التحدي</button>
+      </form>
+      <button class="cg-link" id="cgShowBoard" type="button">عرض الصدارة</button>
+    </section>
+
+    <!-- اللعب -->
+    <section id="cgPlay" class="cg-scr" hidden>
+      <div class="cg-hud">
+        <div><small>الكلمة</small><b id="cgRound">1 من 10</b></div>
+        <div class="cg-timer"><b id="cgTimer">0.00</b><small>ثانية</small></div>
+        <div><small>الأخطاء</small><b id="cgMist">0</b></div>
+      </div>
+      <div class="cg-progress"><span id="cgBar"></span></div>
+      <div class="cg-stage" id="cgStage">
+        <span class="cg-word" id="cgWord" aria-live="polite"></span>
+        <span class="cg-count" id="cgCount" hidden></span>
+        <span class="cg-flash" id="cgFlash" aria-hidden="true"></span>
+      </div>
+      <p class="cg-ghost" id="cgGhost" hidden></p>
+      <div class="cg-btns locked" id="cgBtns"></div>
+    </section>
+
+    <!-- النتيجة -->
+    <section id="cgResult" class="cg-scr" hidden>
+      <p class="cg-res-lbl">وقتك</p>
+      <p class="cg-res-time"><b id="cgResTime">0.00</b> ث</p>
+      <p class="cg-res-mist" id="cgResMist"></p>
+      <p class="cg-rank" id="cgResRank" role="status"></p>
+      <p class="cg-res-best" id="cgResBest"></p>
+      <button class="cg-go" id="cgAgain" type="button" data-focus>العب مرة ثانية</button>
+      <button class="cg-link" id="cgResBoard" type="button">عرض الصدارة</button>
+    </section>
+
+    <!-- الصدارة -->
+    <section id="cgBoard" class="cg-scr" hidden>
+      <h2 class="cg-title sm">الصدارة</h2>
+      <div class="cg-stats">
+        <span><b id="cgPlayers">0</b> معلم ومعلمة</span>
+        <span><b id="cgPlays">0</b> محاولة</span>
+      </div>
+      <p class="cg-msg" id="cgBoardMsg"></p>
+      <ol class="cg-list" id="cgList"></ol>
+      <button class="cg-link" id="cgBoardBack" type="button" data-focus>رجوع</button>
+    </section>
+
+    <div class="cg-confetti" id="cgConfetti" aria-hidden="true"></div>
+  </div>
+</div>
+
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="play.js"></script>
 <!-- إحصائيات Vercel (تعمل بعد تفعيلها من لوحة Vercel) -->
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
