@@ -349,8 +349,11 @@
     renderGameCounts(g);
     // زر اللعب يظهر فقط إذا كان للعبة رابط https صحيح
     var okUrl = /^https:\/\/[^\s<>"'`]+$/i.test(g.url || '');
+    // اللعبة المستضافة عندنا تُفتح من موقعنا لتحفظ بيانات المعلم. إذا وُضع رابط آخر في لوحة التحكم يُستخدم هو
+    var own = (CFG.LOCAL_PLAY || {})[g.id];
+    var playUrl = own && /^https:\/\/edu-hub-mu-ten\.vercel\.app\//i.test(g.url || '') ? location.origin + own : g.url;
     $('gPlay').hidden = !okUrl;
-    $('gPlay').href = okUrl ? g.url : '#';
+    $('gPlay').href = okUrl ? playUrl : '#';
     // أزرار الفيديو تظهر فقط إذا كان للعبة فيديو
     media.classList.toggle('no-video', !/^[\w-]{20,80}$/.test(g.video || ''));
     stopShow();

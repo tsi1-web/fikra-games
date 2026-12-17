@@ -7,6 +7,13 @@ window.FIKRA = {
   // صور المشاهد المحفوظة داخل الموقع (assets/frames/المعرّف_رقم.jpg) — أسرع وأضمن من Drive
   // اللعبة غير الموجودة هنا تُعرض صورها من Google Drive تلقائيًا
   LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3, gmxd8fumn: 5, gmxef4289: 5, gmxn7lkiy: 5 },
+  // ألعاب مستضافة داخل الموقع (play/الاسم.html) لتحفظ أسئلة المعلم على جهازه
+  LOCAL_PLAY: {
+    hurricane: '/play/hurricane', boats: '/play/boats', balance: '/play/balance',
+    tower: '/play/tower', basketball: '/play/basketball', cups: '/play/cups', chef: '/play/chef',
+    gmxd8fumn: '/play/mazad', // المزاد المعرفي
+    gmxef4289: '/play/salal' // السلال المراوغة
+  },
   // بوسترات «كيف ألعب؟» المحفوظة داخل الموقع. اللعبة غير الموجودة هنا تأخذ البوستر من لوحة التحكم (إن وُجد)
   LOCAL_POSTERS: {
     hurricane: 'assets/posters/hurricane.webp', boats: 'assets/posters/boats.webp',
