@@ -6,7 +6,7 @@ window.FIKRA = {
   FALLBACK_URL: 'data/games.json',
   // صور المشاهد المحفوظة داخل الموقع (assets/frames/المعرّف_رقم.jpg) — أسرع وأضمن من Drive
   // اللعبة غير الموجودة هنا تُعرض صورها من Google Drive تلقائيًا
-  LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3, gmxd8fumn: 5, gmxef4289: 5, gmxn7lkiy: 5 },
+  LOCAL_FRAMES: { hurricane: 5, boats: 3, balance: 3, tower: 4, basketball: 3, cups: 3, fishing: 2, chef: 3, train: 4, letters: 3, gmxd8fumn: 5, gmxef4289: 5, gmxn7lkiy: 5, hospital: 5 },
   // ألعاب مستضافة داخل الموقع (play/الاسم.html) لتحفظ أسئلة المعلم على جهازه
   LOCAL_PLAY: {
     hurricane: '/play/hurricane', boats: '/play/boats', balance: '/play/balance',
@@ -14,6 +14,12 @@ window.FIKRA = {
     gmxd8fumn: '/play/mazad', // المزاد المعرفي
     gmxef4289: '/play/salal' // السلال المراوغة
   },
+  // ألعاب تُعرض من هنا مباشرة (بدون لوحة التحكم)
+  EXTRA_GAMES: [
+    { id: 'hospital', title: 'مستشفى المعلومة', url: 'https://fikra-games.vercel.app/play/hospital', video: '', poster: '', frames: [],
+      desc: 'تصل المعلومة الخاطئة بسيارة الإسعاف! يفحص الطالب الجملة ليكتشف الكلمة الخطأ، ثم يختار الدواء الذي يصحّحها، فيستقر نبضها ويظهر التقرير الطبي. يضيف المعلم أسئلة درسه من «غرفة المعلم والمعلمة»، ويعدّلها متى شاء.',
+      steps: ['اضغط «ابدأ اللعب الآن»، وافتح «غرفة المعلم والمعلمة» وأضف أسئلة درسك.', 'ارجع إلى الاستقبال، واختر القسم، واعرض اللعبة على شاشة الفصل.', 'وزّع الطلاب على مجموعات وابدأ المنافسة.'] }
+  ],
   // بوسترات «كيف ألعب؟» المحفوظة داخل الموقع. اللعبة غير الموجودة هنا تأخذ البوستر من لوحة التحكم (إن وُجد)
   LOCAL_POSTERS: {
     hurricane: 'assets/posters/hurricane.webp', boats: 'assets/posters/boats.webp',

@@ -240,7 +240,7 @@
     shot.appendChild(el('span', 'tile-shade'));
     var chip = el('span', 'tile-chip');
     chip.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
-    chip.appendChild(document.createTextNode('شاهد الشرح'));
+    chip.appendChild(document.createTextNode(g.video ? 'شاهد الشرح' : 'افتح اللعبة'));
     shot.appendChild(chip);
     var cnt = tileCount(g);
     if (cnt) shot.appendChild(cnt);
@@ -334,6 +334,8 @@
     if ($('poster').classList.contains('open')) $('posterFrame').style.maxHeight = $('posterFrame').scrollHeight + 'px';
   });
 
+  var stepEls = Array.prototype.slice.call(document.querySelectorAll('#game .steps li'));
+  var stepText = stepEls.map(function (li) { return li.textContent; });
   function openGame(id) {
     var g = GAMES.find(function (x) { return x.id === id; });
     if (!g) {
@@ -347,6 +349,8 @@
     $('gDesc').textContent = g.desc || '';
     $('gDesc').hidden = !g.desc;
     renderGameCounts(g);
+    // خطوات اللعب: خاصة باللعبة إن كُتبت لها في الإعدادات، وإلا الخطوات العامة
+    stepEls.forEach(function (li, i) { li.textContent = (g.steps && g.steps[i]) || stepText[i]; });
     // زر اللعب يظهر فقط إذا كان للعبة رابط https صحيح
     var okUrl = /^https:\/\/[^\s<>"'`]+$/i.test(g.url || '');
     // اللعبة المستضافة عندنا تُفتح من موقعنا لتحفظ بيانات المعلم. إذا وُضع رابط آخر في لوحة التحكم يُستخدم هو
@@ -484,7 +488,10 @@
     if (sig === shown) return; // لا تغيير: لا نعيد الرسم
     var first = !shown;
     shown = sig;
-    GAMES = data.games;
+    // ألعاب من ملف الإعدادات. إذا أُضيفت اللعبة نفسها من لوحة التحكم نكتفي بنسخة اللوحة
+    GAMES = data.games.concat((CFG.EXTRA_GAMES || []).filter(function (x) {
+      return !data.games.some(function (g) { return g.id === x.id || g.url === x.url || String(g.title).trim() === x.title; });
+    }));
     renderContact(data.contact);
     $('state').hidden = !!GAMES.length;
     if (!GAMES.length) $('state').textContent = 'لا توجد ألعاب منشورة حاليًا.';
