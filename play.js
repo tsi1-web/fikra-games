@@ -81,6 +81,28 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   fab.addEventListener('click', open);
+
+  /* ---------- تنبيه «لا تنسَ تشاركنا»: مرة واحدة لكل زائر ---------- */
+  (function tip() {
+    var t = $('pfTip'), KEY_TIP = 'fikra_cg_tip';
+    if (!t || get(KEY_TIP)) return;
+    var timer = setTimeout(function () {
+      if (!box.hidden || get(KEY_TIP)) return;
+      set(KEY_TIP, '1');
+      t.hidden = false;
+      timer = setTimeout(hide, 15000); // يختفي وحده بعد 15 ثانية
+    }, 6000);
+    function hide() {
+      clearTimeout(timer);
+      set(KEY_TIP, '1');
+      if (t.hidden) return;
+      t.classList.add('out');
+      setTimeout(function () { t.hidden = true; }, reduced ? 0 : 260);
+    }
+    $('pfTipX').addEventListener('click', hide);
+    $('pfTipGo').addEventListener('click', function () { hide(); open(); });
+    fab.addEventListener('click', hide);
+  })();
   box.addEventListener('click', function (e) { if (e.target === box) close(); });
   box.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) {
